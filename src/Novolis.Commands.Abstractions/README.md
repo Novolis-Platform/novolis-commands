@@ -14,7 +14,7 @@ Command envelope, parse results, queue contracts, and processor interfaces share
 dotnet add package Novolis.Commands.Abstractions
 ```
 
-**Prerequisites:** [.NET 10 SDK](https://dotnet.microsoft.com/download) (`net10.0`).
+**Prerequisites:** [.NET 11 SDK](https://dotnet.microsoft.com/download) (`net11.0`).
 
 ## Quick start
 

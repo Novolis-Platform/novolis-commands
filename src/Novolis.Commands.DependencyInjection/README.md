@@ -14,7 +14,7 @@ Registers the Novolis command registry, channel queue, matcher, and `ICommandEng
 dotnet add package Novolis.Commands.DependencyInjection
 ```
 
-**Prerequisites:** [.NET 10 SDK](https://dotnet.microsoft.com/download) (`net10.0`).
+**Prerequisites:** [.NET 11 SDK](https://dotnet.microsoft.com/download) (`net11.0`).
 
 ## Quick start
 

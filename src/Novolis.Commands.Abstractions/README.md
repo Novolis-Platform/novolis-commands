@@ -51,5 +51,5 @@ Implement `ICommandProcessor<TContext>` in your app and consume `ICommandQueue` 
 
 ## Support
 
-Pre-release (`2026.1.*` on GitHub Packages).
+Pre-release (`2027.0.*` on GitHub Packages).
 

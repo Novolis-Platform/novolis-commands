@@ -50,5 +50,5 @@ Use `ManualCommandQueue` when tests need explicit dequeue control.
 
 ## Support
 
-Pre-release (`2026.1.*` on GitHub Packages).
+Pre-release (`2027.0.*` on GitHub Packages).
 

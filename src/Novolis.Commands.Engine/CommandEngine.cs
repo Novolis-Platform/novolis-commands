@@ -53,42 +53,14 @@ public sealed class CommandEngine<TContext> : ICommandEngine<TContext>
 
         var trimmed = prompt.Trim();
         var normalized = trimmed.ToLowerInvariant();
-
-        if (_builtInMatcher.TryMatch(normalized, out var builtIn))
-            return ValueTask.FromResult(ParseResult.Succeeded(builtIn!));
-
-        var tokens = CommandTokenizer.Tokenize(normalized);
-        if (tokens.Length == 0)
-        {
-            return ValueTask.FromResult(ParseResult.Failed(
-                new ParseFailure(ParseFailureCode.UnknownCommand, "Unknown command.", trimmed)));
-        }
-
-        var contextAliases = _contextResolver.GetContextAliases(context);
-        var explicitContext = ResolveContextWord(tokens[0], contextAliases);
-
-        if (explicitContext is null)
-        {
-            return ValueTask.FromResult(ParseResult.Failed(
-                new ParseFailure(
-                    ParseFailureCode.UnknownContext,
-                    "Orders must start with a station prefix (e.g. helm, tactical, weaps, pilot).",
-                    tokens[0])));
-        }
-
-        var verbAliases = _contextResolver.GetVerbAliases(context);
-        var result = _parser.Parse(trimmed, normalized, tokens, explicitContext, verbAliases);
-        return ValueTask.FromResult(result);
-    }
-
-    private string? ResolveContextWord(string firstToken, IReadOnlyDictionary<string, string> contextAliases)
-    {
-        if (contextAliases.TryGetValue(firstToken, out var alias))
-            return alias;
-
-        if (_registry.IsKnownContext(firstToken))
-            return firstToken;
-
-        return null;
+        return CommandEngineParsePipeline.ParseAsync(
+            prompt,
+            context,
+            _builtInMatcher,
+            _parser,
+            _registry,
+            _contextResolver,
+            trimmed,
+            normalized);
     }
 }
